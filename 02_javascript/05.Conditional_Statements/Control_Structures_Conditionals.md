@@ -1,481 +1,515 @@
-# JavaScript Control Structures: Conditional Statements
+# JavaScript Conditional Statements: Teaching a Program to Decide
 
-## Introduction to Conditional Statements
+Programs do not think like people, but they can still make decisions. A food-delivery app decides whether delivery is available. A game decides whether a player has won. A login page decides whether to show an account or an error message. In JavaScript, these decisions are made with **conditional statements**.
 
-Conditional statements are the backbone of decision-making in programming. They allow your code to make choices based on different conditions, just like how you make decisions in real life!
+This guide starts from zero. Read the examples slowly, change the values, and run them in your browser console. Conditional statements become much easier once you see the same pattern a few times: **ask a question, get `true` or `false`, then choose what to do.**
 
-### What are Conditional Statements?
-Conditional statements execute different blocks of code based on whether a condition is true or false. They're essential for creating dynamic and responsive programs.
+```mermaid
+flowchart LR
+    A[JavaScript receives a value] --> B{Is the condition true?}
+    B -->|Yes / true| C[Run the true branch]
+    B -->|No / false| D[Run the false branch or continue]
+```
 
-### Why are They Important?
-- **Decision Making**: Handle different scenarios in your application
-- **User Interaction**: Respond differently based on user input
-- **Error Handling**: Manage unexpected situations
-- **Game Logic**: Control game flow and outcomes
+> **How to read the diagram:** A diamond is a question. JavaScript follows only one path from that diamond. It does not run both branches of one `if...else` decision.
 
-### Real-World Examples
-- **Weather App**: Display different messages based on temperature
-- **Login System**: Show different content for logged-in vs. guest users
-- **E-commerce**: Apply different discounts based on user type or purchase amount
+## 1. Conditions: Questions JavaScript Can Answer
 
----
+A **condition** is an expression whose result is either `true` or `false`. These two values are called **booleans**. Think of them as the answers “yes” and “no” that JavaScript understands.
 
-## The `if` Statement
+```javascript
+let age = 20;
 
-The `if` statement is the most basic conditional statement. It executes a block of code only if a specified condition is true.
+console.log(age >= 18); // true
+console.log(age < 18);  // false
+```
 
-### Syntax
+The first question asks, “Is `age` greater than or equal to 18?” Because `20` meets that rule, the answer is `true`. The second asks whether `20` is less than `18`, so the answer is `false`.
+
+The comparison operators you will use most often are:
+
+| Operator | Meaning | Example | Result |
+| --- | --- | --- | --- |
+| `===` | exactly equal to | `age === 20` | `true` |
+| `!==` | not exactly equal to | `age !== 20` | `false` |
+| `>` | greater than | `age > 18` | `true` |
+| `<` | less than | `age < 18` | `false` |
+| `>=` | greater than or equal to | `age >= 20` | `true` |
+| `<=` | less than or equal to | `age <= 19` | `false` |
+
+Use `===` for equality in new JavaScript code. It checks both value and type, which prevents surprising conversions.
+
+```javascript
+console.log(5 === 5);    // true: same value and same type
+console.log("5" === 5);  // false: a string is not a number
+```
+
+## 2. Your First Decision: `if`
+
+An `if` statement says: “Run this block only when the condition is true.” The code inside the curly braces is called a **block**. If the condition is false, JavaScript skips that block and continues after it.
+
 ```javascript
 if (condition) {
-    // Code to execute if condition is true
+  // This code runs only when condition is true.
 }
 ```
 
-### How It Works
-1. The condition is evaluated
-2. If the condition is `true`, the code inside the curly braces `{}` executes
-3. If the condition is `false`, the code is skipped
-
-### Example 1: Simple Age Check
-```javascript
-let age = 18;
-
-if (age >= 18) {
-    console.log("You are eligible to vote!");
-}
-```
-**Output:** You are eligible to vote!
-
-### Example 2: Temperature Alert
-```javascript
-let temperature = 35;
-
-if (temperature > 30) {
-    console.log("It's a hot day! Stay hydrated.");
-}
-```
-
-### Example 3: Check Grade
-Try this code in your browser console:
+Here is a small example. A shop gives free shipping only when an order reaches ₹500.
 
 ```javascript
-let userScore = 85;
+let orderTotal = 650;
 
-if (userScore >= 80) {
-    console.log("Excellent! You got an A grade.");
+if (orderTotal >= 500) {
+  console.log("Free shipping unlocked!");
 }
 
-// What happens if you change userScore to 75?
-// What happens if you change userScore to 95?
+console.log("Thanks for shopping.");
 ```
 
-**Question:** What will be the output if `userScore` is 75? Why?
+The first message appears because `650 >= 500` is `true`. The second message is outside the `if` block, so it appears every time. Now change `orderTotal` to `350`. The free-shipping message disappears, but “Thanks for shopping.” still appears.
 
----
+```mermaid
+flowchart TD
+    A[orderTotal = 650] --> B{orderTotal >= 500?}
+    B -->|true| C[Print Free shipping unlocked]
+    B -->|false| D[Skip this message]
+    C --> E[Print Thanks for shopping]
+    D --> E
+```
 
-## The `else` Statement
+### A condition can use a boolean variable
 
-The `else` statement provides an alternative block of code to execute when the `if` condition is false.
+Sometimes the question has already been answered and stored as `true` or `false`. In that case, place the boolean variable directly in the `if` statement.
 
-### Syntax
+```javascript
+let isRaining = true;
+
+if (isRaining) {
+  console.log("Take an umbrella.");
+}
+```
+
+Writing `if (isRaining)` is usually clearer than writing `if (isRaining === true)`. Both work, but the shorter form reads naturally: “if it is raining.”
+
+## 3. Choosing Between Two Paths: `if...else`
+
+An `if` statement gives JavaScript permission to do something. An `if...else` statement gives it two alternatives. One block runs when the condition is true; the other runs when it is false. Exactly one of the two blocks will run.
+
 ```javascript
 if (condition) {
-    // Code to execute if condition is true
+  // Runs when condition is true.
 } else {
-    // Code to execute if condition is false
+  // Runs when condition is false.
 }
 ```
 
-### How It Works
-1. The condition is evaluated
-2. If `true`: Execute the `if` block
-3. If `false`: Execute the `else` block
+Imagine a cinema rule: people aged 13 or over may enter a particular film.
 
-### Example 1: Voting Eligibility
 ```javascript
-let age = 16;
+let age = 11;
 
-if (age >= 18) {
-    console.log("You can vote!");
+if (age >= 13) {
+  console.log("You may enter the film.");
 } else {
-    console.log("You are not eligible to vote yet.");
+  console.log("Please choose a family-friendly film.");
 }
 ```
-**Output:** You are not eligible to vote yet.
 
-### Example 2: Even or Odd Number
+Here `11 >= 13` is false, so JavaScript skips the first block and runs the `else` block. If you change `age` to `15`, the first block runs instead.
+
+Another common use is checking whether a number is even or odd. The `%` operator gives the remainder after division. An even number has remainder `0` when divided by `2`.
+
 ```javascript
 let number = 7;
 
 if (number % 2 === 0) {
-    console.log(number + " is even");
+  console.log(number + " is even.");
 } else {
-    console.log(number + " is odd");
+  console.log(number + " is odd.");
 }
-```
-**Output:** 7 is odd
-
-### Example 3
-```javascript
-let isRaining = false;
-
-if (isRaining) {
-    console.log("Take an umbrella!");
-} else {
-    console.log("Enjoy the sunny day!");
-}
-
-// Try changing isRaining to true
-// What happens?
+// 7 is odd.
 ```
 
-**Question:** Write a program that checks if a number is positive or negative using if-else.
+## 4. More Than Two Choices: `else if`
 
----
+Life is often more complicated than yes or no. A score may be excellent, good, passing, or failing. For this kind of decision, JavaScript lets you add `else if` branches between `if` and `else`.
 
-## The `else if` Statement
-
-The `else if` statement allows you to check multiple conditions in sequence. It's useful when you have more than two possible outcomes.
-
-### Syntax
 ```javascript
-if (condition1) {
-    // Code for condition1
-} else if (condition2) {
-    // Code for condition2
-} else if (condition3) {
-    // Code for condition3
+if (firstCondition) {
+  // First possible result
+} else if (secondCondition) {
+  // Another possible result
 } else {
-    // Code if none of the above conditions are true
+  // Result when nothing above was true
 }
 ```
 
-### How It Works
-1. Check condition1
-2. If true: Execute its block and skip the rest
-3. If false: Check condition2
-4. Continue until a true condition is found or reach the final `else`
+JavaScript checks the conditions **from top to bottom**. Once it finds a condition that is true, it runs that block and skips the rest of the chain. This “first match wins” rule is the most important thing to remember about `else if`.
 
-### Example 1: Grade Calculator
 ```javascript
-let score = 85;
+let score = 83;
 
 if (score >= 90) {
-    console.log("Grade: A");
+  console.log("Grade: A");
 } else if (score >= 80) {
-    console.log("Grade: B");
+  console.log("Grade: B");
 } else if (score >= 70) {
-    console.log("Grade: C");
+  console.log("Grade: C");
 } else if (score >= 60) {
-    console.log("Grade: D");
+  console.log("Grade: D");
 } else {
-    console.log("Grade: F");
+  console.log("Grade: F");
+}
+// Grade: B
+```
+
+For `score = 83`, `score >= 90` is false. JavaScript then checks `score >= 80`, which is true, prints `Grade: B`, and stops checking the chain.
+
+```mermaid
+flowchart TD
+    A[score = 83] --> B{score >= 90?}
+    B -->|no| C{score >= 80?}
+    B -->|yes| G[Grade A]
+    C -->|yes| D[Grade B]
+    C -->|no| E{score >= 70?}
+    E -->|yes| F[Grade C]
+    E -->|no| H[Keep checking lower grades]
+```
+
+### Put narrow rules before broad rules
+
+Order matters when conditions overlap. This version has a bug:
+
+```javascript
+let score = 95;
+
+if (score >= 60) {
+  console.log("You passed.");
+} else if (score >= 90) {
+  console.log("Excellent score!");
 }
 ```
-**Output:** Grade: B
 
-### Example 2: Time of Day Greeting
+It prints `You passed.` The first condition is already true for `95`, so JavaScript never reaches the excellent-score check. Put the more specific or higher threshold first:
+
 ```javascript
-let hour = 14; // 2 PM
+if (score >= 90) {
+  console.log("Excellent score!");
+} else if (score >= 60) {
+  console.log("You passed.");
+}
+```
 
-if (hour < 12) {
-    console.log("Good morning!");
-} else if (hour < 18) {
-    console.log("Good afternoon!");
+### Combining questions with `&&`, `||`, and `!`
+
+You can build a larger condition from smaller questions.
+
+| Operator | Read it as | Example |
+| --- | --- | --- |
+| `&&` | and — both must be true | `age >= 18 && hasLicense` |
+| `||` | or — at least one must be true | `isSaturday || isSunday` |
+| `!` | not — reverses true/false | `!isLoggedIn` |
+
+```javascript
+let age = 22;
+let hasLicense = true;
+
+if (age >= 18 && hasLicense) {
+  console.log("You may drive.");
 } else {
-    console.log("Good evening!");
+  console.log("You cannot drive yet.");
 }
 ```
-**Output:** Good afternoon!
 
-### Example 3:
+The message appears only when both requirements are met. If either `age >= 18` or `hasLicense` is false, the `else` block runs.
+
+## 5. Conditions Inside Conditions: Nesting
+
+You can put one conditional inside another. This is called a **nested conditional**. It is useful when the second question matters only after the first question has been answered.
+
+For example, a website should first check whether someone is logged in. Only then does it need to check that person’s role.
+
 ```javascript
-let day = "Monday";
+let isLoggedIn = true;
+let role = "admin";
 
-if (day === "Saturday" || day === "Sunday") {
-    console.log("It's weekend! Time to relax.");
-} else if (day === "Friday") {
-    console.log("TGIF! Almost weekend.");
+if (isLoggedIn) {
+  if (role === "admin") {
+    console.log("Welcome, admin. You can manage users.");
+  } else {
+    console.log("Welcome back. You have standard access.");
+  }
 } else {
-    console.log("It's a weekday. Time to work!");
+  console.log("Please log in first.");
 }
-
-// Try different values for day
-// What happens with "Saturday"?
-// What happens with "Tuesday"?
 ```
 
-**Question:** Create a BMI calculator using else if statements:
-- Under 18.5: Underweight
-- 18.5-24.9: Normal
-- 25-29.9: Overweight
-- 30+: Obese
+Nested code is valid, but too many levels make programs hard to read. When two checks are simply requirements for the same action, combining them with `&&` can be clearer:
 
----
-
-## The `switch` Statement
-
-The `switch` statement is an alternative to long chains of `else if` statements. It's particularly useful when you need to compare the same variable against multiple values.
-
-### Syntax
 ```javascript
-switch (expression) {
-    case value1:
-        // Code to execute
-        break;
-    case value2:
-        // Code to execute
-        break;
-    default:
-        // Code if no cases match
-        break;
+if (isLoggedIn && role === "admin") {
+  console.log("You can manage users.");
 }
 ```
 
-### How It Works
-1. Evaluate the expression
-2. Compare the result with each case value
-3. Execute the code for the first matching case
-4. `break` exits the switch statement
-5. `default` executes if no cases match
+Choose the version that best explains the rule. The nested version is helpful when you want different messages for each situation; the combined version is good for one shared result.
 
-### Example 1: Day of the Week
+## 6. Exact Named Options: `switch`
+
+Use `switch` when one value needs to be compared with several **exact** choices. A menu choice, day name, or traffic-light colour is a good fit. For ranges such as “score greater than 80,” use `if...else if` instead.
+
 ```javascript
-let day = 3;
-
-switch (day) {
-    case 1:
-        console.log("Monday");
-        break;
-    case 2:
-        console.log("Tuesday");
-        break;
-    case 3:
-        console.log("Wednesday");
-        break;
-    case 4:
-        console.log("Thursday");
-        break;
-    case 5:
-        console.log("Friday");
-        break;
-    case 6:
-        console.log("Saturday");
-        break;
-    case 7:
-        console.log("Sunday");
-        break;
-    default:
-        console.log("Invalid day");
-        break;
+switch (valueToCheck) {
+  case firstValue:
+    // Runs when valueToCheck === firstValue
+    break;
+  case secondValue:
+    // Runs when valueToCheck === secondValue
+    break;
+  default:
+    // Runs when no case matches
 }
 ```
-**Output:** Wednesday
 
-### Example 2: Calculator
+This example chooses a message based on a traffic light’s exact colour:
+
 ```javascript
-let operation = "+";
-let num1 = 10;
-let num2 = 5;
-let result;
+let light = "yellow";
 
-switch (operation) {
-    case "+":
-        result = num1 + num2;
-        break;
-    case "-":
-        result = num1 - num2;
-        break;
-    case "*":
-        result = num1 * num2;
-        break;
-    case "/":
-        result = num1 / num2;
-        break;
-    default:
-        result = "Invalid operation";
-        break;
+switch (light) {
+  case "red":
+    console.log("Stop.");
+    break;
+  case "yellow":
+    console.log("Prepare to stop.");
+    break;
+  case "green":
+    console.log("Go when it is safe.");
+    break;
+  default:
+    console.log("That is not a recognised traffic-light colour.");
 }
-
-console.log("Result:", result);
+// Prepare to stop.
 ```
-**Output:** Result: 15
 
-### Example 3:
+JavaScript compares `light` with each `case` using strict equality, like `light === "red"`. When it finds `"yellow"`, it begins running that case. The `break` then exits the `switch`.
+
+```mermaid
+flowchart TD
+    A[light = yellow] --> B{Which exact case matches?}
+    B -->|red| C[Print Stop]
+    B -->|yellow| D[Print Prepare to stop]
+    B -->|green| E[Print Go safely]
+    B -->|no match| F[Run default message]
+```
+
+### Why `break` matters
+
+Without `break`, JavaScript continues into the next case. This is called **fall-through**. It is often an accidental bug:
+
 ```javascript
 let fruit = "apple";
 
 switch (fruit) {
-    case "apple":
-        console.log("Apples are red or green.");
-        break;
-    case "banana":
-        console.log("Bananas are yellow.");
-        break;
-    case "orange":
-        console.log("Oranges are orange.");
-        break;
-    default:
-        console.log("I don't know that fruit.");
-        break;
+  case "apple":
+    console.log("Apple selected.");
+  case "banana":
+    console.log("Banana selected.");
 }
-
-// Try changing fruit to "banana"
-// What happens if you remove the break statements?
+// Apple selected.
+// Banana selected.  <-- probably not wanted
 ```
 
-**Question:** Convert this if-else chain to a switch statement:
+Add `break` after a case when its work is complete. Fall-through is useful only when you deliberately want cases to share an outcome:
+
 ```javascript
-let month = 5;
-if (month === 1) console.log("January");
-else if (month === 2) console.log("February");
-else if (month === 3) console.log("March");
-else if (month === 4) console.log("April");
-else if (month === 5) console.log("May");
-else if (month === 6) console.log("June");
-else if (month === 7) console.log("July");
-else if (month === 8) console.log("August");
-else if (month === 9) console.log("September");
-else if (month === 10) console.log("October");
-else if (month === 11) console.log("November");
-else if (month === 12) console.log("December");
-else console.log("Invalid month number");
+let day = "Saturday";
 
-```
-
----
-
-## Comparison: if-else vs switch
-
-### When to Use if-else:
-- Complex conditions (>, <, &&, ||)
-- Range checking
-- Different variables in conditions
-- More flexible and readable for complex logic
-
-### When to Use switch:
-- Multiple values for the same variable
-- Exact equality comparisons
-- More readable when many options
-- Slightly better performance for many cases
-
-### Performance Considerations:
-- For 2-3 conditions: if-else is fine
-- For 4+ conditions: switch might be faster
-- Readability is more important than micro-optimizations
-
----
-
-## The `switch` Statement
-
-The `switch` statement evaluates an expression, matching the expression's value against a series of `case` clauses, and executes statements associated with the first `case` that matches (using strict equality `===`).
-
-### Syntax
-```javascript
-switch (expression) {
-  case value1:
-    // Code executed when expression === value1
-    break;
-  case value2:
-    // Code executed when expression === value2
+switch (day) {
+  case "Saturday":
+  case "Sunday":
+    console.log("It is the weekend.");
     break;
   default:
-    // Code executed if no cases match
+    console.log("It is a weekday.");
 }
 ```
 
-### Example: Day of the Week
+## 7. Truthy and Falsy Values
+
+JavaScript can use values other than `true` and `false` in a condition. It converts them to a boolean first. Values that behave like `true` are called **truthy**; values that behave like `false` are called **falsy**.
+
+The falsy values are:
+
 ```javascript
-let dayNumber = 3;
-let dayName;
-
-switch (dayNumber) {
-  case 1:
-    dayName = "Monday";
-    break;
-  case 2:
-    dayName = "Tuesday";
-    break;
-  case 3:
-    dayName = "Wednesday";
-    break;
-  case 4:
-    dayName = "Thursday";
-    break;
-  case 5:
-    dayName = "Friday";
-    break;
-  case 6:
-  case 7:
-    dayName = "Weekend"; // Grouping cases (Fall-through intentionally)
-    break;
-  default:
-    dayName = "Invalid day";
-}
-
-console.log(dayName); // "Wednesday"
+false
+0
+""          // an empty string
+null
+undefined
+NaN
 ```
 
-> [!WARNING]
-> **Don't Forget `break`!** If you omit the `break` keyword, execution continues falling through into the next case regardless of whether that case matches.
+Everything else is truthy, including non-empty strings and arrays. For example:
 
----
+```javascript
+let username = "Aarav";
 
-## Ternary Operator in Conditionals
+if (username) {
+  console.log("A username was provided.");
+}
+```
 
-The ternary operator provides a concise alternative to simple `if...else` statements:
+Because `"Aarav"` is a non-empty string, it is truthy. If `username` were `""`, the block would not run.
+
+> **Be careful:** `"0"` and `"false"` are non-empty strings, so both are truthy. If you need an exact check, write one: `if (status === "active")` or `if (count === 0)`.
+
+## 8. The Ternary Operator: A Compact Two-Way Choice
+
+The ternary operator is a short form for a very small `if...else` decision. It is best when you need to choose one value, often while assigning a variable or returning a value from a function.
+
+```javascript
+condition ? valueWhenTrue : valueWhenFalse;
+```
 
 ```javascript
 let isMember = true;
-let discount = isMember ? 0.20 : 0.05;
-console.log(`Your discount is ${discount * 100}%`);
+let discount = isMember ? 20 : 5;
+
+console.log("Your discount is " + discount + "%.");
+// Your discount is 20%.
 ```
 
----
+The ternary statement above means exactly this:
 
-## Interactive Quiz
-
-
-### Question 1: What will this code output?
 ```javascript
-let x = 10;
-if (x > 5) {
-    console.log("A");
-} else if (x > 8) {
-    console.log("B");
+let discount;
+
+if (isMember) {
+  discount = 20;
 } else {
-    console.log("C");
+  discount = 5;
 }
 ```
-A) A  
-B) B  
-C) C  
-D) A and B
 
-### Question 2: Convert to switch
+For a short, obvious decision, the ternary form is pleasant to read. For several conditions or several lines of work, prefer `if...else`; it is kinder to the next person reading the code, including future you.
+
+## 9. A Complete Example: Delivery Fee Rules
+
+Let’s combine the ideas in one small program. The rules are:
+
+- Orders of ₹500 or more get free delivery.
+- Orders from ₹250 to ₹499 have a ₹40 delivery fee.
+- Smaller orders have a ₹70 delivery fee.
+
 ```javascript
-let color = "red";
-if (color === "red") {
-    console.log("Stop");
-} else if (color === "yellow") {
-    console.log("Caution");
-} else if (color === "green") {
-    console.log("Go");
+let orderTotal = 320;
+let deliveryFee;
+
+if (orderTotal >= 500) {
+  deliveryFee = 0;
+} else if (orderTotal >= 250) {
+  deliveryFee = 40;
+} else {
+  deliveryFee = 70;
 }
+
+console.log("Delivery fee: ₹" + deliveryFee);
+// Delivery fee: ₹40
 ```
 
-### Question 3: What's wrong with this code?
+Notice the order of the conditions. `orderTotal >= 500` must come first. An order of ₹600 also meets the rule `orderTotal >= 250`; if that broader rule came first, the program would incorrectly charge ₹40.
+
+Try these values one at a time: `600`, `320`, and `120`. Predict the delivery fee before you run the program. Making a prediction is one of the fastest ways to learn programming.
+
+## 10. Mistakes Beginners Make (and How to Avoid Them)
+
+### Using `=` instead of `===`
+
+One equals sign **assigns** a value. Three equals signs **compare** values. This is a very common and important difference.
+
 ```javascript
 let age = 20;
-if (age = 18) {  // Bug here!
-    console.log("Adult");
+
+if (age = 18) { // Wrong: changes age to 18
+  console.log("This condition is confusing.");
 }
 ```
 
-### Question 4: Nested Conditions
-Write a program that determines if someone can drive:
-- Must be 18 or older
-- Must have a valid license
-- Must not be intoxicated
+Write a comparison instead:
 
----
+```javascript
+if (age === 18) {
+  console.log("Age is exactly 18.");
+}
+```
+
+### Accidentally using `==`
+
+`==` tries to convert values before comparing them. This can make a string and a number appear equal.
+
+```javascript
+console.log("5" == 5);  // true — JavaScript converts the string
+console.log("5" === 5); // false — string and number are different types
+```
+
+Use `===` and `!==` by default. They make your intention explicit.
+
+### Forgetting that only the first matching `else if` runs
+
+If a value can match more than one condition, put the most specific condition first. The grade and delivery examples above show this rule in action.
+
+### Missing `break` in a `switch`
+
+Unless you intentionally want fall-through, finish each `case` with `break`. Always include `default` when a helpful fallback message exists.
+
+### Comparing values of the wrong type
+
+Data from a form is often a string. The value `"18"` is not strictly equal to the number `18`.
+
+```javascript
+let ageFromForm = "18";
+
+console.log(ageFromForm === 18); // false
+
+let numericAge = Number(ageFromForm);
+console.log(numericAge === 18);  // true
+```
+
+## 11. Practice: Build Confidence One Step at a Time
+
+Try each exercise before looking at the hint. Run your answer in the browser console.
+
+1. Create `let temperature = 32`. Print `"It is hot."` only when the temperature is above `30`.
+2. Create `let number = -4`. Use `if...else` to print whether it is positive or negative. As a challenge, give `0` its own message with `else if`.
+3. Create `let hour = 19`. Print `"Good morning"` before 12, `"Good afternoon"` before 18, and `"Good evening"` otherwise.
+4. Create `let day = "Monday"`. Use `switch` to print whether it is a weekday or weekend. Group Saturday and Sunday together.
+5. Create `let hasTicket = true` and `let hasId = false`. Print whether a person may enter an event. Both conditions must be true.
+
+### One possible answer to exercise 2
+
+```javascript
+let number = -4;
+
+if (number > 0) {
+  console.log("Positive");
+} else if (number < 0) {
+  console.log("Negative");
+} else {
+  console.log("Zero");
+}
+```
+
+## 12. Quick Recap
+
+Conditional statements let JavaScript choose a path based on a condition.
+
+- Use `if` when code should run only for a true condition.
+- Use `if...else` when there are two possible paths.
+- Use `if...else if...else` when there are several rules; JavaScript uses the first true rule.
+- Use `switch` for several exact values of one expression, and remember `break`.
+- Use `===` and `!==` for dependable comparisons.
+- Use `&&`, `||`, and `!` to combine or reverse conditions.
+- Use a ternary operator only for a short, clear two-way choice.
+
+The habit to carry forward is simple: state the rule in plain language, turn it into a condition, and test it with a few different values. That is how you teach your JavaScript program to make reliable decisions.
